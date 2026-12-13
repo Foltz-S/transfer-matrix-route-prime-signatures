@@ -1,0 +1,272 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\rad}{rad}
+
+\begin{document}
+
+\title[Prime determinant signatures for transfer-matrix path products]{Prime determinant signatures for transfer-matrix path products on rooted trees}
+
+\author{Scott M. Foltz}
+\address{Elizabethtown, Pennsylvania}
+\date{December 6, 2026}
+\subjclass[2020]{Primary 05C05; Secondary 05C50, 11A51, 15A15, 16Y60}
+\keywords{transfer matrix, rooted tree, path product, determinant, unique factorization, matrix-tree theorem, stochastic matrix}
+
+\begin{abstract}
+Let $T$ be a rooted tree whose edges carry square matrices $M_e$ over a semiring, and let $U_P=M_{e_1}\cdots M_{e_k}$ be the ordered product along a root path. Over the integers we attach to each edge its own prime $p_e$ through the diagonal kernel $K_e=\operatorname{diag}(p_e,1,\dots,1)$ and use the absolute value of the determinant of the kernel-decorated path product as a route signature. We prove that the signature separates all routes provided the primes are distinct, every $\det M_e$ is nonzero, and no $p_e$ divides any $\det M_{e'}$; the unimodular case is a corollary. We show by explicit examples that each hypothesis is needed, so the unconditioned statement does not hold. With prime edge labels, the weighted matrix-tree total of a complete graph is a sum of pairwise distinct squarefree tree identifiers; we tabulate these totals. We also record the standard fact that weight conservation along a path is a property of the product, not of the factors. The main theorem is an elementary consequence of the multiplicativity of the determinant and unique factorization; the contribution is a clean statement with sharp hypotheses and exact computations. Benchmarks for routing queries and physical timing are not addressed and are listed as future work.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A routing problem on a rooted tree asks for a quantity attached to each root-to-node path. When every edge carries a matrix and the quantity is the ordered product of these matrices, one obtains a \emph{transfer-matrix} description. The same block of code multiplies matrices over the reals, over the tropical semiring, or over any other semiring, so the factorization itself does not depend on the application domain.
+
+The question studied here is narrow: can a path be identified from a single integer computed from its product? We attach a distinct prime to every edge and read the primes back from $\lvert\det U_P\rvert$. The idea of folding prime kernels into the edge matrices was proposed by the author. Checking the unconditioned version against small cases showed that it fails, and the conditions under which it holds are the subject of Theorem~\ref{thm:main}.
+
+\medskip\noindent\textbf{Status of the results.} Section~\ref{sec:setup} (semiring path products) and the matrix-tree theorem in Section~\ref{sec:mtt} are \textsc{known}. Theorem~\ref{thm:main} and its corollaries are \textsc{proved} here, and the original unconditioned statement is \textsc{refuted} by the examples of Section~\ref{sec:sharp}. Weight conservation (Section~\ref{sec:weight}) is \textsc{known}. The proof of Theorem~\ref{thm:main} uses only that $\det$ is multiplicative and that integers factor uniquely into primes; it is a straightforward argument, not a deep one. We do not claim that the signature solves any open problem.
+
+\section{Setup: semiring path products}\label{sec:setup}
+
+A \emph{semiring} $(\mathcal S,\oplus,\otimes,0,1)$ has an associative and commutative $\oplus$ with identity $0$, an associative $\otimes$ with identity $1$ that distributes over $\oplus$, and $0\otimes a=a\otimes 0=0$. Square matrices of a fixed size $d$ over $\mathcal S$ form an associative semiring under the usual product; see Gondran and Minoux~\cite{GM08} and, for the tropical semiring $(\mathbb R\cup\{\infty\},\min,+)$, Butkovi\v{c}~\cite{But10} and Maclagan and Sturmfels~\cite{MS15}.
+
+Let $T=(V,E)$ be a rooted tree with root $r$, with every edge oriented away from $r$. For $v\in V$ let $P(v)=(e_1,\dots,e_k)$ be the unique root path to $v$, listed from the root, and let $E(v)=\{e_1,\dots,e_k\}$ be its edge set. Given matrices $M_e$ over $\mathcal S$, put
+\[
+U(v)=M_{e_1}M_{e_2}\cdots M_{e_k},\qquad U(r)=I .
+\]
+Because $P(v)$ is unique, $U(v)$ is well defined once the left-to-right order is fixed. By associativity the product can be evaluated in any bracketing, so one traversal of $T$ computes $U(v)$ for all $v$ by $U(c)=U(\text{parent of }c)\,M_{(\text{parent},c)}$. Matrix multiplication is not commutative, and the factorization of a given matrix as a product is not unique (for invertible $P$, $AB=(AP)(P^{-1}B)$); only the ordered sequence of edge matrices on the unique tree path is canonical. All of this is \textsc{known}.
+
+\section{Prime kernels and the main theorem}\label{sec:main}
+
+From now on $\mathcal S=\Z$ and $M_e\in M_d(\Z)$. Write $D_e=\det M_e$.
+
+\begin{definition}\label{def:sig}
+A \emph{prime labeling} is a map $e\mapsto p_e$ from $E$ to the primes. The \emph{prime kernel} of $e$ is $K_e=\operatorname{diag}(p_e,1,\dots,1)$, so $\det K_e=p_e$. The \emph{kernel-decorated path product} is
+\[
+U^{\ast}(v)=\prod_{e\in P(v)}^{\rightarrow}K_eM_e ,
+\]
+the product taken in root-to-$v$ order, and the \emph{signature} of $v$ is $S(v)=\lvert\det U^{\ast}(v)\rvert$, with $S(r)=1$.
+\end{definition}
+
+\begin{lemma}\label{lem:sig}
+$S(v)=\prod_{e\in E(v)}p_e\lvert D_e\rvert$.
+\end{lemma}
+
+\begin{proof}
+The determinant is multiplicative on square matrices over a commutative ring, so $\det U^{\ast}(v)=\prod_{e\in P(v)}\det(K_e)\det(M_e)=\prod_{e\in P(v)}p_eD_e$. Take absolute values.
+\end{proof}
+
+\begin{theorem}[Route separation]\label{thm:main}
+Assume
+\begin{enumerate}
+\item[(H1)] $e\mapsto p_e$ is injective;
+\item[(H2)] $D_e\neq 0$ for every edge $e$;
+\item[(H3)] $p_e\nmid D_{e'}$ for all edges $e,e'$ (including $e=e'$).
+\end{enumerate}
+Then $v\mapsto S(v)$ is injective on $V$. More precisely, for every edge $f$ and vertex $v$ the exponent of $p_f$ in $S(v)$ is $1$ if $f\in E(v)$ and $0$ otherwise, so $E(v)=\{f:\ p_f\mid S(v)\}$.
+\end{theorem}
+
+\begin{proof}
+Fix an edge $f$, put $p=p_f$ and let $v_p$ denote the $p$-adic valuation. By Lemma~\ref{lem:sig},
+\[
+v_p(S(v))=\sum_{e\in E(v)}\bigl(v_p(p_e)+v_p(\lvert D_e\rvert)\bigr).
+\]
+By (H3), $v_p(D_e)=0$ for every $e$. Since $p_e$ is prime, $v_p(p_e)=1$ if $p_e=p$ and $0$ otherwise, and by (H1), $p_e=p$ holds exactly for $e=f$. Hence $v_p(S(v))=1$ if $f\in E(v)$ and $0$ if $f\notin E(v)$ (the value $S(v)$ is a nonzero integer by (H2), so the valuation is defined). Thus the set $E(v)$ is recovered from $S(v)$.
+
+It remains to see that $E(v)$ determines $v$. If $E(v)=\varnothing$ then $v=r$. Otherwise $v$ is the head of the edge of $E(v)$ whose head is farthest from $r$, because the root path to $v$ contains exactly the edges from $r$ down to $v$. Hence $S(v)=S(w)$ implies $E(v)=E(w)$ and therefore $v=w$.
+\end{proof}
+
+\begin{corollary}[Unimodular case]\label{cor:unimod}
+If every $M_e\in GL_d(\Z)$, i.e.\ $D_e=\pm1$, and $e\mapsto p_e$ is injective, then $S(v)=\prod_{e\in E(v)}p_e$ and $v\mapsto S(v)$ is injective.
+\end{corollary}
+
+\begin{proof}
+(H2) holds because $D_e\ne0$, and (H3) holds because no prime divides $\pm1$. Lemma~\ref{lem:sig} gives the formula.
+\end{proof}
+
+\begin{corollary}[Coprime case]\label{cor:coprime}
+Let $\Pi=\prod_{e\in E}p_e$. If $e\mapsto p_e$ is injective and $\gcd(D_e,\Pi)=1$ for all $e$ (in particular $D_e\neq0$ unless $\Pi=1$), then $v\mapsto S(v)$ is injective.
+\end{corollary}
+
+\begin{proposition}[Decoding and ancestor test]\label{prop:decode}
+Under (H1)--(H3), put $\pi(v)=\prod_{e\in E(v)}p_e$ and $\Pi=\prod_{e\in E}p_e$. Then $\pi(v)=\gcd(S(v),\Pi)$, and $u$ is an ancestor of $v$ (or $u=v$) if and only if $\pi(u)\mid\pi(v)$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:main} the primes $p_f$ dividing $S(v)$ are exactly those with $f\in E(v)$, each to the first power, and $\Pi$ is squarefree, so $\gcd(S(v),\Pi)=\pi(v)$. Since the $p_e$ are distinct primes, $\pi(u)\mid\pi(v)$ iff $E(u)\subseteq E(v)$, which holds iff the root path to $u$ is an initial segment of the root path to $v$.
+\end{proof}
+
+\begin{remark}
+Only $\det U^{\ast}(v)$ enters, and the determinant does not depend on the order of the factors. The \emph{order} of a route is therefore not read from the signature; it comes from the tree, where the root path to a vertex is unique. This is why the theorem is stated for trees (Section~\ref{sec:sharp}, cycles).
+\end{remark}
+
+\begin{remark}
+The theorem holds verbatim over $\Q$ if (H2) and (H3) are read as $D_e\neq0$ and $v_{p_{e}}(D_{e'})=0$, since only $p$-adic valuations of the $D_e$ are used.
+\end{remark}
+
+\begin{remark}[Root-only kernels]
+A single kernel on the root edge changes every signature by the same factor $p$ and so identifies at most the root branch: two leaves below the same child of the root receive the same $p$. Distinct primes on \emph{all} edges are needed to separate leaves, as in (H1).
+\end{remark}
+
+\section{Sharpness of the hypotheses}\label{sec:sharp}
+
+Each hypothesis of Theorem~\ref{thm:main} can fail on its own, and in each case separation fails. Write $I$ for the $2\times2$ identity.
+
+\begin{example}[(H1) fails]\label{ex:h1}
+Let the root $r$ have two children $a,b$ with $M_{ra}=M_{rb}=I$ and $p_{ra}=p_{rb}=3$. Then $S(a)=S(b)=3$. The same happens when primes are indexed by depth instead of by edge, or when one shared kernel is used on every edge: the signature then depends only on route length.
+\end{example}
+
+\begin{example}[(H2) fails]\label{ex:h2}
+Let $r\to a\to b$ with $M_{ra}=\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)$, $p_{ra}=5$, $M_{ab}=I$, $p_{ab}=7$. Then $D_{ra}=0$, so $S(a)=S(b)=0$: every route through a singular edge has signature $0$ and the primes are lost.
+\end{example}
+
+\begin{example}[(H3) fails]\label{ex:h3}
+Let $r$ have children $a,b$ with $M_{ra}=\operatorname{diag}(1,3)$, $p_{ra}=2$ and $M_{rb}=\operatorname{diag}(2,1)$, $p_{rb}=3$. Then $S(a)=2\cdot3=6$ and $S(b)=3\cdot2=6$. Here $3\mid D_{ra}$ and $2\mid D_{rb}$.
+\end{example}
+
+\begin{example}[Cycles]\label{ex:cycle}
+Let a graph have vertices $a,b$, a loop $z$ at $a$, and edges $x:a\to b$, $y:b\to a$, with $M=I$ and primes $2,3,5$ for $z,x,y$. The two walks $zxy$ and $xyz$ from $a$ both have signature $30$. The signature records which edges were used, with multiplicity, not their order, so on graphs with cycles it does not identify a route.
+\end{example}
+
+Consequently the statement ``prime-indexed diagonal kernels stabilize individual route signatures under reseeding'' is \textsc{refuted} as an unconditioned claim, and \textsc{proved} in the form of Theorem~\ref{thm:main}. Reseeding, that is, replacing the $M_e$ by other matrices satisfying (H2) and (H3), leaves the decoded sets $E(v)$ and the primes $\pi(v)$ unchanged and changes only the cofactor $\prod\lvert D_e\rvert$ in $S(v)$; in the unimodular case $S(v)=\pi(v)$ is unchanged outright.
+
+The hypotheses are sufficient, not necessary: a particular tree with a few violations of (H3) may still have injective signatures. Theorem~\ref{thm:main} states a condition under which injectivity holds for every choice of the matrices with given determinants and primes.
+
+\section{Weighted matrix-tree link}\label{sec:mtt}
+
+Let $G$ be a finite connected graph with edge weights $w_e$ and weighted Laplacian $L_w$. The matrix-tree theorem of Kirchhoff~\cite{Kir47} (see Stanley~\cite{Sta99}, Biggs~\cite{Big93}) states that every cofactor of $L_w$ equals
+\[
+\sum_{T}\ \prod_{e\in T}w_e,
+\]
+the sum over spanning trees $T$ of $G$. This is \textsc{known}. With $w_e=1$ it counts spanning trees; for the complete graph $K_n$ it gives Cayley's $n^{n-2}$~\cite{Cay89}.
+
+Now give the edges of $G$ distinct primes $p_e$ and put $\operatorname{ID}(T)=\prod_{e\in T}p_e$.
+
+\begin{proposition}\label{prop:ids}
+The map $T\mapsto\operatorname{ID}(T)$ is injective on spanning trees, and every cofactor of $L_p$ equals $\sum_T\operatorname{ID}(T)$, a sum of pairwise distinct squarefree integers, each of which determines its tree.
+\end{proposition}
+
+\begin{proof}
+A tree is a set of edges; its ID is the product of the corresponding distinct primes, so the ID determines the set by unique factorization. The sum formula is the weighted matrix-tree theorem.
+\end{proof}
+
+This is the same mechanism as in Theorem~\ref{thm:main}: if $G$ is itself a tree with unimodular edge matrices, $\operatorname{ID}$ of the path to $v$ is $S(v)$. The new content is only the observation, recorded as an example, that the \emph{total} is an integer sequence one can compute exactly.
+
+\begin{example}[Complete graphs with consecutive prime labels]\label{ex:kn}
+Order the edges $\{i,j\}$ of $K_n$, $i<j$, as $\{1,2\},\{1,3\},\{2,3\},\{1,4\},\{2,4\},\{3,4\},\dots$ (by $j$, then by $i$), and give them the primes $2,3,5,7,11,13,\dots$; explicitly, $\{i,j\}$ receives the $\bigl(\binom{j-1}{2}+i\bigr)$-th prime. Since the labeling of $K_n$ extends that of $K_{n-1}$, one labeling of the infinite complete graph is used for all $n$. Let $a(n)$ be the sum of $\operatorname{ID}(T)$ over the $n^{n-2}$ spanning trees of $K_n$. By Proposition~\ref{prop:ids}, $a(n)$ is the determinant of the weighted Laplacian with the first row and column deleted. The first terms are given in Table~\ref{tab:kn}. For $n=3$ the trees use two of the edges labeled $2,3,5$, so $a(3)=2\cdot3+2\cdot5+3\cdot5=31$.
+\end{example}
+
+\begin{table}[ht]
+\caption{$a(n)$: sum of prime-product IDs over the spanning trees of $K_n$, edges labeled in the order of Example~\ref{ex:kn}.}\label{tab:kn}
+\begin{tabular}{rl}
+\toprule
+$n$ & $a(n)$\\
+\midrule
+1 & 1\\
+2 & 2\\
+3 & 31\\
+4 & 3930\\
+5 & 2261495\\
+6 & 3774840640\\
+7 & 13511307633801\\
+8 & 85563201005010176\\
+9 & 896350678595243436727\\
+10 & 15005098886663792646511616\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+If instead one weights the \emph{vertices} by distinct primes $x_1,\dots,x_n$ and gives the edge $\{i,j\}$ the weight $x_ix_j$, the total is the classical weighted Cayley identity $\sum_T\prod_vx_v^{\deg_T v}=x_1\cdots x_n\,(x_1+\dots+x_n)^{n-2}$, which is \textsc{known} (Cayley~\cite{Cay89}; see Stanley~\cite{Sta99}). The edge-prime labeling of Example~\ref{ex:kn} has no such product form that we know of.
+\end{remark}
+
+\section{Weight conservation}\label{sec:weight}
+
+Let the \emph{weight} of $x\in\R^d$ be $w(x)=\mathbf 1^{\mathsf T}x$. A matrix $M$ is \emph{column-stochastic} if its entries are nonnegative and $\mathbf 1^{\mathsf T}M=\mathbf 1^{\mathsf T}$; see Seneta~\cite{Sen81} and Levin, Peres and Wilmer~\cite{LPW17}.
+
+\begin{proposition}[\textsc{known}]\label{prop:weight}
+For a real matrix $U$, $w(Ux)=w(x)$ for all $x$ if and only if $\mathbf 1^{\mathsf T}U=\mathbf 1^{\mathsf T}$. Products of column-stochastic matrices are column-stochastic, so if every $M_e$ is column-stochastic then every path product conserves weight.
+\end{proposition}
+
+\begin{proof}
+Taking $x=e_j$ gives that the $j$th column sum of $U$ is $1$; the converse is linearity. If $\mathbf 1^{\mathsf T}A=\mathbf 1^{\mathsf T}B=\mathbf 1^{\mathsf T}$ then $\mathbf 1^{\mathsf T}AB=\mathbf 1^{\mathsf T}B=\mathbf 1^{\mathsf T}$, and nonnegativity is preserved.
+\end{proof}
+
+\begin{remark}
+The condition concerns the \emph{product}. With $A=\operatorname{diag}(2,1)$ and $B=\operatorname{diag}(\tfrac12,1)$ neither factor conserves weight, yet $AB=I$ does. Conversely, the shear $\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$ sends $e_2$ (weight $1$) to $(1,1)^{\mathsf T}$ (weight $2$).
+\end{remark}
+
+\begin{remark}[Interaction with kernels]
+A prime kernel $\operatorname{diag}(p,1,\dots,1)$ with $p>1$ is not column-stochastic. Kernels therefore belong in a separate \emph{shadow pass} that computes determinants only, and must not be placed on the path that carries the payload.
+\end{remark}
+
+\begin{remark}[Branching]
+Summing $U(v)q$ over all leaves $v$ multiplies the weight by the number of leaves even for column-stochastic edges. If at each internal node the outgoing edges carry split fractions $s_c\ge0$ with $\sum_cs_c=1$, and the payload entering the child $c$ is $s_cM_{(\cdot,c)}x$, then by induction on the depth the total weight over all leaves equals $w(q)$.
+\end{remark}
+
+\section{Computations}\label{sec:comp}
+
+All checks use exact integer or rational arithmetic; no floating point enters any comparison.
+\begin{enumerate}
+\item \emph{Theorem~\ref{thm:main} and Corollary~\ref{cor:unimod}.} For each of $d=2,3$ we generated $400$ random rooted trees on $2$ to $11$ vertices with random distinct edge primes. In the unimodular family each $M_e$ is a product of random elementary integer matrices (and possibly a transposition); in the coprime family it is such a matrix times a diagonal matrix whose entries are coprime to every edge prime. In all $1600$ trees the computed $\lvert\det U^{\ast}(v)\rvert$ equaled $\prod_{e\in E(v)}p_e\lvert D_e\rvert$, all signatures were pairwise distinct, and $\gcd(S(v),\Pi)=\pi(v)$ (Proposition~\ref{prop:decode}).
+\item \emph{Counterexamples.} Examples~\ref{ex:h1}--\ref{ex:cycle} reproduce exactly: the pairs of signatures are $(3,3)$, $(0,0)$, $(6,6)$ and $(30,30)$. A separate exhaustive search over all directed acyclic graphs on up to six labeled vertices found no collision for vertex-labeled kernels on simple paths.
+\item \emph{Matrix-tree link.} For $n=2,\dots,7$ we enumerated all $n^{n-2}$ spanning trees of $K_n$ with the labeling of Example~\ref{ex:kn}, confirmed that the IDs are pairwise distinct and that their sum equals the Laplacian cofactor. With all labels equal to $1$ the cofactor equals $n^{n-2}$ for $n=2,\dots,8$. The vertex-prime form of the weighted Cayley identity holds for $n=2,\dots,7$. The values of $a(n)$ for $n\le14$ agree between a sympy implementation and an independent PARI/GP implementation, and for $n\le6$ with the tree enumeration.
+\item \emph{Weight conservation.} Products of $300$ random column-stochastic rational matrices (size $2$ to $4$, up to six factors) have all column sums equal to $1$; on $100$ random trees with random split fractions the total leaf weight equals $w(q)$ exactly.
+\end{enumerate}
+To our knowledge, searches of the On-Line Encyclopedia of Integer Sequences~\cite{OEIS} in December 2026 found no entry for the sequence of Table~\ref{tab:kn} (nor for the variant that numbers the edges of $K_n$ lexicographically), and none for the other counts considered; this is a statement about the search, not a claim of priority.
+
+\section{Open questions and future work}
+
+\begin{enumerate}
+\item \emph{Tropical variant.} Over $(\min,+)$ there is no multiplicative determinant, and the tropical determinant (the minimum over permutations) is not multiplicative in general. Is there a semiring invariant of a path product that is multiplicative on the paths of a tree and carries one prime (or one generator of a free commutative monoid) per edge? We have no answer.
+\item \emph{Cycles.} Example~\ref{ex:cycle} shows that determinants cannot recover order. Which route-identification schemes (for example, ones using a noncommutative kernel) survive on graphs with cycles?
+\item \emph{Routing benchmark (not done).} Whether the same transfer-matrix block is useful for routing science queries and data queries is a design hypothesis. We ran no benchmark and make no claim about it; it is future work.
+\item \emph{Physical timing (not done).} Statements about the speed at which a lattice of packets could carry a question and insert an answer of equal weight are not addressed here, and nothing in this paper measures or implies any physical timing.
+\item \emph{Selection of a tree.} The weighted matrix-tree total sums the weights of all spanning trees; it does not select a maximum-weight tree. Selection needs a greedy method such as Kruskal's or Prim's algorithm, and the two should not be conflated.
+\end{enumerate}
+
+\section*{Acknowledgments}
+AI tools assisted with computation and drafting. The statements were checked against exact computations.
+
+\begin{thebibliography}{99}
+
+\bibitem{Big93} N.~Biggs, \emph{Algebraic Graph Theory}, 2nd ed., Cambridge University Press, Cambridge, 1993.
+
+\bibitem{But10} P.~Butkovi\v{c}, \emph{Max-linear Systems: Theory and Algorithms}, Springer Monographs in Mathematics, Springer, London, 2010.
+
+\bibitem{Cay89} A.~Cayley, A theorem on trees, \emph{Quart.\ J.\ Math.} \textbf{23} (1889), 376--378.
+
+\bibitem{GM08} M.~Gondran and M.~Minoux, \emph{Graphs, Dioids and Semirings: New Models and Algorithms}, Operations Research/Computer Science Interfaces Series, vol.~41, Springer, New York, 2008.
+
+\bibitem{Kir47} G.~Kirchhoff, \"Uber die Aufl\"osung der Gleichungen, auf welche man bei der Untersuchung der linearen Vertheilung galvanischer Str\"ome gef\"uhrt wird, \emph{Ann.\ Phys.\ Chem.} \textbf{72} (1847), 497--508.
+
+\bibitem{LPW17} D.~A. Levin, Y.~Peres and E.~L. Wilmer, \emph{Markov Chains and Mixing Times}, 2nd ed., American Mathematical Society, Providence, RI, 2017.
+
+\bibitem{MS15} D.~Maclagan and B.~Sturmfels, \emph{Introduction to Tropical Geometry}, Graduate Studies in Mathematics, vol.~161, American Mathematical Society, Providence, RI, 2015.
+
+\bibitem{OEIS} The On-Line Encyclopedia of Integer Sequences, published electronically at \url{https://oeis.org}.
+
+\bibitem{Sen81} E.~Seneta, \emph{Non-negative Matrices and Markov Chains}, 2nd ed., Springer Series in Statistics, Springer, New York, 1981.
+
+\bibitem{Sta99} R.~P. Stanley, \emph{Enumerative Combinatorics, Volume 2}, Cambridge Studies in Advanced Mathematics, vol.~62, Cambridge University Press, Cambridge, 1999.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,22 @@
+TREES unimodular   d=2 trees=400 collisions=0
+TREES unimodular   d=3 trees=400 collisions=0
+TREES coprime-det  d=2 trees=400 collisions=0
+TREES coprime-det  d=3 trees=400 collisions=0
+CEX H1 (repeated prime, M=I): routes root->a, root->b: 3 3
+CEX H2 (singular edge): |det| of root->a and root->a->b: 0 0
+CEX H3 (p_e | D_e'): root->a with diag(1,3), p=2; root->b with diag(2,1), p=3: 6 6
+CEX cycle: walks z x y vs x y z with unimodular I, primes z=2,x=3,y=5: 30 30
+KIRCHHOFF colex totals n=1..10:
+   [1, 2, 31, 3930, 2261495, 3774840640, 13511307633801, 85563201005010176, 896350678595243436727, 15005098886663792646511616]
+  n=2 trees=1 (Cayley 1) distinct IDs=1 sum(IDs)==det: 1
+  n=3 trees=3 (Cayley 3) distinct IDs=3 sum(IDs)==det: 1
+  n=4 trees=16 (Cayley 16) distinct IDs=16 sum(IDs)==det: 1
+  n=5 trees=125 (Cayley 125) distinct IDs=125 sum(IDs)==det: 1
+  n=6 trees=1296 (Cayley 1296) distinct IDs=1296 sum(IDs)==det: 1
+  n=7 trees=16807 (Cayley 16807) distinct IDs=16807 sum(IDs)==det: 1
+  all-ones labels give n^(n-2), n=2..8: 1
+  vertex-prime Cayley identity n=2..7: 1
+STOCHASTIC products of column-stochastic Fraction matrices keep column sums 1: 300 / 300
+  factors not stochastic, product AB = [[Fraction(1, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(1, 1)]] conserves weight
+  shear [[1,1],[0,1]] on e2 = [1, 1] weight 1 -> 2
+BRANCH-SPLIT total leaf weight == w(q) exactly: 100 / 100 random trees
